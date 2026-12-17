@@ -1,0 +1,48 @@
+body{
+  background-color: #1c2339; 
+  color: white; 
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+}
+.overview{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+hr{
+    width: 100%;
+}
+.main-heading{
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.description{
+    font-size: small;
+}
+.category{
+    margin-top: 5px;
+}
+.start_button{
+    width: 50%;
+    height: 25px;
+    cursor: pointer;
+    background-color: blueviolet;
+    border-radius: 20px;
+    border-color: blueviolet;
+}
+.Subjects{
+    width: 25%;
+    height: 40px;
+    margin-right: 50px;
+    background-color: #3f58a8;
+    border-radius: 10px;
+    border-color: #3f58a8;
+    cursor: pointer;
+}
+.start_button, .Subjects{
+    color: white;
+}
+
+
+

@@ -1,0 +1,22 @@
+body{
+    background-color: gainsboro;
+    height: 100vh;
+}
+.options{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+#question{
+    display: flex;
+    justify-content: center;
+}
+.next-button{
+    display: flex;
+    justify-content: center;
+}
+.options button{
+    width: 250px;
+}
