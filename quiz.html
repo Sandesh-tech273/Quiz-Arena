@@ -14,24 +14,28 @@
         <div class="options">
             <div class="option">
                 <span>1.</span>
-                <button id="option1"></button>
+                <button id="option1" onclick="select(1)"></button>
             </div>
             <div class="option">
                 <span>2.</span>
-                <button id="option2"></button>
+                <button id="option2" onclick="select(2)"></button>
             </div>
             <div class="option">
                 <span>3.</span>
-                <button id="option3"></button>
+                <button id="option3" onclick="select(3)"></button>
             </div>
             <div class="option">
                 <span>4.</span>
-                <button id="option4"></button>
+                <button id="option4" onclick="select(4)"></button>
             </div>
         </div>
     </div>
+    <p id="result"></p>
+    <br>
+    <button onclick="check()" id="check">Check</button>
+    <br>
     <div class="next-button">
-        <button onclick="count()">Next question</button>
+        <button onclick="next()" id="next">Next question</button>
         <script src="quiz.js"></script>
     </div>
 </body>

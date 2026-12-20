@@ -19,4 +19,13 @@ body{
 }
 .options button{
     width: 250px;
+    cursor: pointer;
+}
+#check{
+    display: block;
+    margin: 0 auto;
+}
+#result{
+    color: rgb(7, 155, 7);
+    text-align: center;
 }
