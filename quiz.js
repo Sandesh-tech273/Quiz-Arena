@@ -12,55 +12,67 @@ window.addEventListener("pageshow", function () {
     }
 });
 
+let subject = localStorage.getItem("subject");
+console.log(subject);
+
 let questions = [
     {
+        category: "GK",
         question: "What is the capital of Nepal?",
         options: ["Kathmandu", "Pokhara", "Butwal", "Sindhuli"],
         answer: "Kathmandu"
     },
-z
+
     {
+        category: "Science",
         question: "Which planet is known as the Red Planet?",
         options: ["Earth", "Mars", "Jupiter", "Venus"],
         answer: "Mars"
     },
 
     {
+        category: "Math",
         question: "What is 5 x 6?",
         options: ["25", "30", "35", "40"],
         answer: "30"
     },
     {
+        category: "Science",
         question: "Which is the largest planet in our Solar System?",
         options: ["Earth", "Jupiter", "Saturn", "Neptune"],
         answer: "Jupiter"
     },
 
     {
+        category: "GK",
         question: "How many days are there in a leap year?",
         options: ["364", "365", "366", "367"],
         answer: "366"
     },
 
     {
+        category: "Science",
         question: "Which gas do plants absorb during photosynthesis?",
         options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
         answer: "Carbon dioxide"
     },
 
     {
+        category: "Science",
         question: "What is the chemical symbol for gold?",
         options: ["Ag", "Au", "Fe", "Cu"],
         answer: "Au"
     },
 
     {
+        category: "Math",
         question: "Which is the smallest prime number?",
         options: ["0", "1", "2", "3"],
         answer: "2"
     },
 
     {
+        category: "Science",
         question: "Who developed the theory of general relativity?",
         options: [
             "Isaac Newton",
@@ -72,6 +84,7 @@ z
     },
 
     {
+        category: "Science",
         question: "What is the approximate speed of light in a vacuum?",
         options: [
             "150,000 km/s",
@@ -83,6 +96,7 @@ z
     },
 
     {
+        category: "Science",
         question: "Which layer of Earth's atmosphere contains most of the ozone layer?",
         options: [
             "Troposphere",
@@ -94,17 +108,33 @@ z
     },
 
     {
+        category: "Math",
         question: "What is the value of √(144) + 2³?",
         options: ["16", "18", "20", "22"],
         answer: "20"
     },
 
     {
+        category: "Math",
         question: "If a clock shows 3:15, what is the smaller angle between its hour and minute hands?",
         options: ["0°", "7.5°", "15°", "22.5°"],
         answer: "7.5°"
     }
 ]
+
+//FOR SPECIFIC SUBJECTS QUIZ
+let filteredQuestions = questions.filter(function(question){
+    return question.category === subject;
+});
+
+let activeQuestions;
+
+if(subject===null){
+    activeQuestions = questions;
+}
+else{
+    activeQuestions = filteredQuestions;
+}
 
 
 
@@ -126,15 +156,15 @@ function next() {
         reset();
         counter++;
         console.log("progress",progress_bar_width);
-        if (counter === (questions.length - 1)) {  //length=2
+        if (counter === (activeQuestions.length - 1)) {  //length=2
             document.getElementById("next").innerText = "See scoreboard";
         }
-        if (counter < questions.length) {
+        if (counter < activeQuestions.length) {
             create_question();
         }
         else {
             localStorage.setItem("finalScore", correct_answers);
-            localStorage.setItem("totalQuestions", questions.length);
+            localStorage.setItem("totalQuestions", activeQuestions.length);
             sessionStorage.setItem("quizFinished", "true");
             window.location.href = "score.html";
         };
@@ -145,12 +175,12 @@ function next() {
 function create_question(x = counter) {
     //questions[0].question, questions[1].question and so on until length of an objects
     document.getElementById("progress-bar").style.width=progress_bar_width + "%";
-    document.getElementById("question").innerText = questions[x].question;
+    document.getElementById("question").innerText = activeQuestions[x].question;
     question_no = x;
-    progress_bar_width=((question_no+1)/questions.length)*100;
-    document.getElementById("progress-text").innerText=`${question_no+1}/${questions.length}`;
+    progress_bar_width=((question_no+1)/activeQuestions.length)*100;
+    document.getElementById("progress-text").innerText=`${question_no+1}/${activeQuestions.length}`;
     console.log("Question no:",question_no);
-    console.log("Length:",questions.length);
+    console.log("Length:",activeQuestions.length);
     console.log("Counter:", counter);
     create_options(x);
 }
@@ -159,7 +189,7 @@ function create_question(x = counter) {
 
 function create_options(x) {
     for (let i = 1; i <= 4; i++) {
-        document.getElementById("option" + i).innerText = questions[x].options[i - 1];
+        document.getElementById("option" + i).innerText = activeQuestions[x].options[i - 1];
     }
 }
 
@@ -195,7 +225,7 @@ function check() {
 
 
 function correct(user_selection) {
-    if (questions[question_no].options[user_selection - 1] === questions[question_no].answer) {
+    if (activeQuestions[question_no].options[user_selection - 1] === activeQuestions[question_no].answer) {
         document.getElementById("result").innerText = "✅ Correct Answer";
         if (check_done === false) {
             correct_answers++;

@@ -30,5 +30,6 @@ else{
 document.querySelector(".progress-value").innerText=percentage + "%";
 function reset(){
     window.location.href="index.html";
+    localStorage.removeItem("subject");
     sessionStorage.removeItem("quizFinished");
 }
