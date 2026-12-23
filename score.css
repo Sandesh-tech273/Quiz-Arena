@@ -1,0 +1,95 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: linear-gradient(90deg,#514080, #1c2339);    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.completion{
+    display: flex;
+    height: 30vh;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+}
+#heading{
+    font-size: 80px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+#sub-heading{
+    text-align: center;
+    margin-top: 2%;
+    color: rgb(231, 222, 222);
+    font-weight: bold;
+    font-size: 35px;
+}
+
+#performance{
+    font-size: 40px;
+    color: rgb(130, 227, 33);
+    font-weight: bold;
+    margin-top: 2%;
+    text-align: center;
+}
+#progression-circle{
+    display: flex;
+    justify-content: center;
+    margin-top: 2%;
+}
+
+.progress-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: conic-gradient(
+    blueviolet 0deg 270deg,
+    gray 270deg 360deg
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-value {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #1c2339;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#score{
+    font-size: 50px;
+    font-weight: bold;
+    color: rgb(33, 222, 33);
+    text-align: center;
+    margin-top: 3%;
+}
+#message{
+    text-align: center;
+    font-size: 30px;
+    color: rgb(221, 237, 112);
+    margin: 2%;
+}
+#reset-button{
+    text-align: center;
+}
+#reset{
+    height: 40px;
+    border-radius: 10px;
+    width: 30%;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: skyblue;
+}
